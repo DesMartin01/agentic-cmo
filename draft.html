@@ -39,58 +39,34 @@
   /* Hero */
   .hero {
     position: relative;
-    height: min(70vh, 520px);
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
   }
   .hero img.hero-bg {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 65% 30%;
-    z-index: 0;
+    height: auto;
+    display: block;
   }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(20,18,15,0.82) 0%, rgba(20,18,15,0.35) 45%, rgba(20,18,15,0.05) 100%);
-    z-index: 1;
+  /* Phones: full slide too thin to read, crop taller instead */
+  @media (max-width: 900px) {
+    .hero {
+      height: min(70vh, 520px);
+    }
+    .hero img.hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 65% 30%;
+    }
   }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
+  .hero-text {
     max-width: 720px;
     margin: 0 auto;
-    padding: 0 24px 56px;
-    color: #faf8f5;
+    padding: 56px 24px 8px;
   }
-  .hero-content .hero-name { color: #e6c14e; margin-bottom: 12px; }
-  .hero-content h1 { color: #faf8f5; }
-  .hero-content .hero-sub { color: rgba(250,248,245,0.82); max-width: 480px; }
-  /* Desktop: whole photo edge to edge, no crop, slide text included;
-     text block floats over the bottom of the photo */
-  @media (min-width: 901px) {
-    .hero { height: auto; display: block; }
-    .hero img.hero-bg {
-      position: static;
-      width: 100%;
-      height: auto;
-    }
-    .hero-content {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      margin: 0;
-      padding: 0 24px 40px;
-    }
-  }
+  .hero-text .hero-name { margin-bottom: 12px; }
+  .hero-text .hero-sub { margin-top: 20px; max-width: 480px; }
   h1 {
     font-size: clamp(2.2rem, 5vw, 3.2rem);
     font-weight: 700;
@@ -121,14 +97,14 @@
     font-size: 0.9rem;
     font-weight: 600;
     padding: 12px 24px;
-    border: 1.5px solid #faf8f5;
-    color: #faf8f5;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
     text-decoration: none;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-  .btn:hover { background: #faf8f5; color: var(--ink); text-decoration: none; }
-  .btn.ghost { border-color: rgba(250,248,245,0.5); }
-  .btn.ghost:hover { background: #faf8f5; color: var(--ink); border-color: #faf8f5; }
+  .btn:hover { background: var(--ink); color: var(--cream); text-decoration: none; }
+  .btn.ghost { border-color: var(--border); }
+  .btn.ghost:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
   /* Availability */
   .availability {
@@ -229,7 +205,10 @@
 
 <header class="hero">
   <img class="hero-bg" src="speaking-final.jpg" alt="Des Martin speaking on stage" width="1920" height="719">
-  <div class="hero-content">
+</header>
+
+<div class="wrap">
+  <div class="hero-text">
     <div class="hero-name">Des Martin</div>
     <h1>Marketing leader.</h1>
     <p class="hero-sub">20 years growing companies.</p>
@@ -238,9 +217,6 @@
       <a class="btn ghost" href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
     </div>
   </div>
-</header>
-
-<div class="wrap">
 
   <div class="availability">
     Open to full-time marketing leadership roles and selective consulting engagements.
