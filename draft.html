@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Des Martin | Marketing Leader</title>
-<meta name="description" content="Des Martin. Marketing leader based in Wicklow, Ireland. 20 years taking categories to market before they had names.">
+<meta name="description" content="Des Martin. Marketing leader based in Wicklow, Ireland. 20 years growing companies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -37,56 +37,45 @@
   a:hover { text-decoration-color: var(--ink); }
 
   /* Hero */
+  .hero {
+    position: relative;
+  }
   .hero img.hero-bg {
     width: 100%;
     height: auto;
     display: block;
   }
+  .hero-ctas {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    z-index: 2;
+    display: flex;
+    gap: 12px;
+  }
   .hero-text {
     max-width: 720px;
     margin: 0 auto;
-    padding: 56px 24px 8px;
+    padding: 48px 24px 0;
   }
-  .hero-text .hero-name { margin-bottom: 12px; }
-  .hero-text .hero-sub { margin-top: 20px; max-width: 480px; }
-  h1 {
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .hero-name {
-    font-size: 0.95rem;
-    font-family: 'Sora', sans-serif;
+  .hero-line {
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-  .hero-sub {
-    margin-top: 20px;
-    max-width: 560px;
-    color: var(--muted);
-  }
-  .hero-ctas {
-    margin-top: 32px;
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
   }
   .btn {
     font-family: 'Sora', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-    padding: 12px 24px;
-    border: 1.5px solid var(--ink);
-    color: var(--ink);
+    padding: 10px 22px;
+    border: 1.5px solid #faf8f5;
+    color: #faf8f5;
+    background: rgba(20,18,15,0.45);
     text-decoration: none;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-  .btn:hover { background: var(--ink); color: var(--cream); text-decoration: none; }
-  .btn.ghost { border-color: var(--border); }
-  .btn.ghost:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .btn:hover { background: #faf8f5; color: var(--ink); text-decoration: none; }
 
   /* Availability */
   .availability {
@@ -187,21 +176,19 @@
 
 <header class="hero">
   <img class="hero-bg" src="speaking-final.jpg" alt="Des Martin speaking on stage" width="1920" height="719">
+  <div class="hero-ctas">
+    <a class="btn" href="mailto:dm@desmartin.io">Contact</a>
+    <a class="btn" href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
+  </div>
 </header>
 
 <div class="wrap">
   <div class="hero-text">
-    <div class="hero-name">Des Martin</div>
-    <h1>Marketing leader.</h1>
-    <p class="hero-sub">20 years growing companies.</p>
-    <div class="hero-ctas">
-      <a class="btn" href="mailto:dm@desmartin.io">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
-    </div>
+    <h1 class="hero-line">Des Martin. Marketing leader. 20 years growing companies.</h1>
   </div>
 
   <div class="availability">
-    Open to full-time marketing leadership roles and selective consulting engagements.
+    Open to full-time marketing leadership roles and select consulting engagements.
   </div>
 
   <section id="track-record">
@@ -215,8 +202,12 @@
       </thead>
       <tbody>
         <tr>
-          <td class="role">Fractional CMO</td>
-          <td class="co">Outlier Ventures, TensorX, independent clients</td>
+          <td class="role">CMO</td>
+          <td class="co">Outlier Ventures</td>
+        </tr>
+        <tr>
+          <td class="role">Head of Marketing</td>
+          <td class="co">Qualtrics EMEA</td>
         </tr>
         <tr>
           <td class="role">VP Marketing</td>
@@ -232,21 +223,20 @@
         </tr>
       </tbody>
     </table>
-    <p class="table-note">Each role, the same pattern: market the category before it has a name.</p>
   </section>
 
   <section id="now">
     <h2>What I'm working on now</h2>
     <ul class="now-list">
       <li><strong>Agents.</strong> Building and running AI agents in production: marketing pipelines, apps, analytics.</li>
-      <li><strong>Podcast.</strong> Co-hosting a show about building with AI.</li>
+      <li><strong>GTM consulting.</strong> For companies that want to move and grow faster with AI.</li>
       <li><strong>Inference Indexer.</strong> An independent index of LLM inference pricing.</li>
     </ul>
   </section>
 
   <section id="about" class="about">
     <h2>About</h2>
-    <p>I am based in Wicklow, Ireland. Have recently been maintaining and repairing a 225 year old castle. In my spare time I sea swim, research the history of old buildings and hike/bike the Wicklow hills.</p>
+    <p>I am based in Wicklow near Dublin, Ireland. Have recently been maintaining and repairing a 220 year old castle. In my spare time I sea swim and hike/bike the Wicklow hills. I love bringing together interesting people with great food in unique locations.</p>
   </section>
 
   <footer id="contact">
