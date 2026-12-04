@@ -95,14 +95,15 @@
     cursor: pointer;
   }
   button:hover { background: transparent; color: var(--ink); }
-  .sent {
+  .error {
     display: none;
-    margin-top: 24px;
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-    background: #fff;
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid #b34700;
+    color: #b34700;
+    background: #fdf3ec;
   }
-  .sent.show { display: block; }
+  .error.show { display: block; }
   footer {
     border-top: 1px solid var(--border);
     padding: 32px 0 56px;
@@ -121,18 +122,18 @@
     <p class="intro">I look forward to hearing from you. I reply to everything that isn't spam.</p>
   </header>
 
-  <form id="contact-form" novalidate>
+  <form id="contact-form" action="contact-form.php" method="post" novalidate>
     <div class="field">
       <label for="name">Name</label>
-      <input type="text" id="name" name="name" autocomplete="name" required>
+      <input type="text" id="name" name="name" autocomplete="name" required maxlength="100">
     </div>
     <div class="field">
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" autocomplete="email" required>
+      <input type="email" id="email" name="email" autocomplete="email" required maxlength="200">
     </div>
     <div class="field">
       <label for="message">Message</label>
-      <textarea id="message" name="message" required></textarea>
+      <textarea id="message" name="message" required maxlength="5000"></textarea>
     </div>
     <!-- Honeypot: bots fill this, humans never see it -->
     <div class="field" style="position:absolute;left:-9999px;" aria-hidden="true">
@@ -140,9 +141,7 @@
       <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
     </div>
     <button type="submit">Send message</button>
-    <div class="sent" id="sent">
-      Thanks. Your email client should have opened with the message ready to send.
-    </div>
+    <div class="error" id="error"></div>
   </form>
 
   <footer>
@@ -152,32 +151,27 @@
 </div>
 
 <script>
+// Progressive enhancement only: the form posts to contact-form.php without JS.
+// With JS, errors show inline instead of a bare PHP error page.
 (function () {
   var form = document.getElementById('contact-form');
-  var sent = document.getElementById('sent');
+  var error = document.getElementById('error');
   form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    // Honeypot tripped: pretend success, send nothing
-    if (form.company.value !== '') {
-      sent.classList.add('show');
-      sent.textContent = 'Thanks.';
-      form.reset();
-      return;
-    }
+    if (form.company.value !== '') { return; } // honeypot: let the server handle it
     var name = form.name.value.trim();
     var email = form.email.value.trim();
     var message = form.message.value.trim();
     if (!name || !email || !message) {
-      alert('Please fill in name, email and message.');
+      e.preventDefault();
+      error.textContent = 'Please fill in name, email and message.';
+      error.classList.add('show');
       return;
     }
-    // Address is assembled here, at click time, so it never appears in the page source
-    var to = 'dm' + String.fromCharCode(64) + 'desmartin' + '.' + 'io';
-    var subject = encodeURIComponent('Enquiry from desmartin.io');
-    var body = encodeURIComponent(message + '\n\n' + name + '\n' + email);
-    window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
-    sent.classList.add('show');
-    form.reset();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      e.preventDefault();
+      error.textContent = 'Please enter a valid email address.';
+      error.classList.add('show');
+    }
   });
 })();
 </script>
