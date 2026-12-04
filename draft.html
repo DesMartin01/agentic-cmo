@@ -40,6 +40,22 @@
   header {
     padding: 96px 0 64px;
   }
+  .hero-grid {
+    display: flex;
+    gap: 48px;
+    align-items: flex-end;
+  }
+  .hero-text { flex: 1; }
+  .hero-photo {
+    flex: 0 0 260px;
+    margin-bottom: 4px;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+  }
   h1 {
     font-size: clamp(2.2rem, 5vw, 3.2rem);
     font-weight: 700;
@@ -162,6 +178,8 @@
 
   @media (max-width: 560px) {
     header { padding: 64px 0 48px; }
+    .hero-grid { flex-direction: column-reverse; align-items: flex-start; gap: 32px; }
+    .hero-photo { flex-basis: auto; width: 180px; }
     section { padding: 40px 0; }
     td.role { white-space: normal; }
     table, td.role, td.co { display: block; }
@@ -178,11 +196,18 @@
 
   <header>
     <div class="hero-name">Des Martin</div>
-    <h1>Marketing leader.</h1>
-    <p class="hero-sub">20 years growing companies.</p>
-    <div class="hero-ctas">
-      <a class="btn" href="mailto:dm@desmartin.io">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Marketing leader.</h1>
+        <p class="hero-sub">20 years growing companies.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="mailto:dm@desmartin.io">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="des-portrait.jpg" alt="Des Martin speaking at a Brave Browser event" width="720" height="719">
+      </div>
     </div>
   </header>
 
