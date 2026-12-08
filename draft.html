@@ -3,8 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Des Martin | Marketing Leader</title>
-<meta name="description" content="Des Martin. Marketing leader based in Wicklow, Ireland. 20 years growing companies.">
+<title>Des Martin | Fractional CMO &amp; GTM Advisor for AI and B2B Tech, Ireland</title>
+<meta name="description" content="Des Martin builds growth engines for technology companies. Former CMO and VP Marketing at Brave, NearForm and Outlier Ventures. Based in Wicklow, Ireland.">
+<link rel="canonical" href="https://www.desmartin.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Link previews (LinkedIn, Slack, X, email) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.desmartin.io/">
+<meta property="og:title" content="Des Martin | Fractional CMO &amp; GTM Advisor">
+<meta property="og:description" content="I build growth engines for technology companies. Former CMO and VP Marketing at Brave, NearForm and Outlier Ventures.">
+<meta property="og:image" content="https://www.desmartin.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dessie_martin">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Des Martin",
+  "url": "https://www.desmartin.io/",
+  "image": "https://www.desmartin.io/og-image.jpg",
+  "jobTitle": "Fractional CMO & GTM Advisor",
+  "worksFor": { "@type": "Organization", "name": "DesMartin.io" },
+  "address": { "@type": "PostalAddress", "addressRegion": "Wicklow", "addressCountry": "IE" },
+  "sameAs": [
+    "https://www.linkedin.com/in/desmartin/",
+    "https://x.com/dessie_martin"
+  ],
+  "knowsAbout": ["Go-to-market strategy", "B2B marketing", "AI", "Developer marketing", "Privacy technology"]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,149 +56,127 @@
     font-size: 17px;
     line-height: 1.65;
   }
-  h1, h2, h3 {
-    font-family: 'Sora', sans-serif;
-    line-height: 1.25;
-  }
-  .wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  h1, h2, h3 { font-family: 'Sora', sans-serif; line-height: 1.25; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
   a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--ink); }
 
   /* Hero */
-  .hero {
-    position: relative;
-  }
-  .hero img.hero-bg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-  .hero-ctas {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    z-index: 2;
-    display: flex;
-    gap: 12px;
-  }
-  .hero-text {
-    padding: 40px 0 0;
-  }
-  .hero-line {
-    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  .hero { position: relative; }
+  .hero img { width: 100%; height: auto; display: block; }
+  .hero-text { padding: 44px 0 0; }
+  .eyebrow {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
   }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 10px;
+  }
+  .sub { margin-top: 16px; font-size: 1.1rem; color: var(--muted); max-width: 620px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .btn {
     font-family: 'Sora', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-    padding: 10px 22px;
-    border: 1.5px solid #faf8f5;
-    color: #faf8f5;
-    background: rgba(20,18,15,0.45);
+    padding: 11px 22px;
+    border: 1.5px solid var(--ink);
     text-decoration: none;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    transition: background 0.15s, color 0.15s;
   }
-  .btn:hover { background: #faf8f5; color: var(--ink); text-decoration: none; }
+  .btn-primary { background: var(--ink); color: var(--cream); }
+  .btn-primary:hover { background: transparent; color: var(--ink); }
+  .btn-secondary { background: transparent; color: var(--ink); }
+  .btn-secondary:hover { background: var(--ink); color: var(--cream); }
 
   /* Availability */
   .availability {
+    margin-top: 40px;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 20px 0;
+    padding: 18px 0;
     font-family: 'Sora', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
-  .availability strong { font-weight: 600; }
+  .availability a { white-space: nowrap; }
 
   /* Sections */
   section { padding: 56px 0; }
   section + section { border-top: 1px solid var(--border); }
-  h2 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 24px;
-    letter-spacing: 0.01em;
-  }
+  h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.01em; }
+  .lede { margin: -8px 0 24px; color: var(--muted); }
 
-  /* Track record table */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 1rem;
-  }
-  th {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    text-align: left;
-    padding: 0 0 12px;
-    border-bottom: 1.5px solid var(--ink);
-  }
-  td {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  td.role { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem; white-space: nowrap; padding-right: 24px; }
-  td.co { color: var(--muted); }
-  .table-note {
-    margin-top: 20px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  /* Now */
-  .now-list { list-style: none; }
-  .now-list li {
-    padding: 14px 0;
+  /* Track record */
+  .roles { list-style: none; }
+  .roles li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    padding: 16px 0;
     border-bottom: 1px solid var(--border);
   }
-  .now-list li:last-child { border-bottom: none; }
-  .now-list li strong { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem; }
+  .roles li:first-child { border-top: 1.5px solid var(--ink); }
+  .role-title { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.98rem; }
+  .role-title .co { font-weight: 400; color: var(--muted); }
+  .result { grid-column: 1 / -1; margin-top: 4px; font-size: 0.98rem; }
+
+  /* Offers */
+  .offers { display: grid; gap: 16px; }
+  .offer { border: 1px solid var(--border); background: #fff; padding: 22px 24px; }
+  .offer h3 { font-size: 1rem; font-weight: 600; }
+  .offer .meta { font-family: 'Sora', sans-serif; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .offer p { margin-top: 10px; font-size: 0.98rem; }
+  .after-offers { margin-top: 24px; }
+
+
+  /* Lists */
+  .plain-list { list-style: none; }
+  .plain-list li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .plain-list li:last-child { border-bottom: none; }
+  .plain-list li strong { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem; }
+
+  /* Hiring */
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; }
+  .facts dt { font-family: 'Sora', sans-serif; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding-top: 3px; }
 
   /* About */
   .about p { margin-bottom: 20px; max-width: 620px; }
   .about p:last-child { margin-bottom: 0; }
+  /* Full-bleed castle photo, edge to edge like the hero */
+  html, body { overflow-x: clip; }
+  section#about { border-top: none; padding-top: 0; }
+  .castle { margin-bottom: 40px; }
+  .castle img {
+    display: block;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    height: auto;
+    aspect-ratio: 12 / 5;
+    object-fit: cover;
+    object-position: 50% 58%;
+    background: var(--border);
+  }
+  .castle figcaption { margin-top: 8px; font-family: 'Sora', sans-serif; font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 560px) { .castle img { aspect-ratio: 4 / 3; } }
 
-  /* Footer / contact */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 48px 0 64px;
-  }
-  .contact-line {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.95rem;
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .footer-fine {
-    margin-top: 32px;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
+  /* Footer */
+  body > footer, .site-footer { border-top: 1px solid var(--border); padding: 48px 0 64px; }
+  .contact-line { font-family: 'Sora', sans-serif; font-size: 0.95rem; display: flex; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
+  .footer-fine { margin-top: 32px; font-size: 0.8rem; color: var(--muted); }
 
   @media (max-width: 560px) {
-    .hero-ctas { gap: 10px; }
-    .btn { padding: 10px 18px; }
     section { padding: 40px 0; }
-    td.role { white-space: normal; }
-    table, td.role, td.co { display: block; }
-    thead { display: none; }
-    td.co { padding-top: 0; }
-    tr { border-bottom: 1px solid var(--border); }
-    tr:last-child { border-bottom: none; }
+    .hero-text { padding-top: 28px; }
+    .roles li { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; gap: 2px; }
+    .facts dd { margin-bottom: 12px; }
   }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -181,82 +191,123 @@
 <body>
 
 <header class="hero">
-  <img class="hero-bg" src="speaking-final.jpg" alt="Des Martin speaking on stage" width="1920" height="719">
-  <div class="hero-ctas">
-    <a class="btn" href="contact.html" onclick="gtag('event', 'cta_click', { 'cta_name': 'contact_form', 'cta_location': 'hero' });">Contact</a>
-    <a class="btn" href="https://www.linkedin.com/in/desmartin/" onclick="gtag('event', 'cta_click', { 'cta_name': 'linkedin_profile', 'cta_location': 'hero' });">LinkedIn</a>
-  </div>
+  <picture>
+    <source media="(max-width: 560px)" srcset="speaking-mobile.jpg" width="1020" height="719">
+    <img src="speaking-final.jpg" alt="Des Martin speaking on stage" width="1920" height="719">
+  </picture>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <div class="hero-text">
-    <h1 class="hero-line">Des Martin. Marketing leader. 20 years growing companies.</h1>
-  </div>
+    <p class="eyebrow">Fractional CMO &amp; GTM Advisor</p>
+    <h1>I build growth engines for technology companies.</h1>
+    <p class="sub">20 years leading marketing at Brave, NearForm, Outlier Ventures, Perkbox and Qualtrics. Now working with founders on go-to-market for AI.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://calendar.app.google/n7YEwekVj35NxRww6">Book a 15-min call</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
+    </div>
 
-  <div class="availability">
-    Open to full-time marketing leadership roles and select consulting engagements.
+    <div class="availability">
+      Taking on select consulting engagements, and open to full-time marketing leadership roles.
+      <a href="#hiring">For hiring teams &rarr;</a>
+    </div>
   </div>
 
   <section id="track-record">
-    <h2>Growing these companies:</h2>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Role</th>
-          <th scope="col">Company</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="role">CMO</td>
-          <td class="co">Outlier Ventures</td>
-        </tr>
-        <tr>
-          <td class="role">VP Marketing</td>
-          <td class="co">Brave</td>
-        </tr>
-        <tr>
-          <td class="role">Marketing Director</td>
-          <td class="co">Perkbox</td>
-        </tr>
-        <tr>
-          <td class="role">CMO</td>
-          <td class="co">NearForm</td>
-        </tr>
-        <tr>
-          <td class="role">Head of Marketing</td>
-          <td class="co">Qualtrics EMEA</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>Track record</h2>
+    <ul class="roles">
+      <li>
+        <span class="role-title">Fractional CMO &amp; GTM Advisor <span class="co">· DesMartin.io</span></span>
+        <span class="result">GTM strategy, positioning and business development for AI inference and B2B software companies.</span>
+      </li>
+      <li>
+        <span class="role-title">CMO <span class="co">· Outlier Ventures</span></span>
+        <span class="result">Grew quarterly applications to Base Camp, the flagship accelerator, 5x. This helped Outlier Ventures scale quickly to 400+ portfolio companies.</span>
+      </li>
+      <li>
+        <span class="role-title">VP Marketing <span class="co">· Brave</span></span>
+        <span class="result">During my tenure Brave scaled from 800k to 11.5M daily active users.</span>
+      </li>
+      <li>
+        <span class="role-title">Marketing Director <span class="co">· Perkbox</span></span>
+        <span class="result">Doubled the number and quality of sales accepted opportunities.</span>
+      </li>
+      <li>
+        <span class="role-title">CMO <span class="co">· NearForm</span></span>
+        <span class="result">Built the marketing function from the ground up: web, digital marketing, PR, events, marketing automation and the team.</span>
+      </li>
+      <li>
+        <span class="role-title">Head of Marketing <span class="co">· Qualtrics EMEA</span></span>
+        <span class="result">Helped Qualtrics land and expand quickly in EMEA. The company was later sold to SAP for $8B.</span>
+      </li>
+    </ul>
   </section>
+
+  <section id="work-with-me">
+    <h2>How I work with companies</h2>
+    <p class="lede">For founders and leadership teams at AI, privacy and B2B technology companies.</p>
+    <div class="offers">
+      <div class="offer">
+        <h3>GTM workshop</h3>
+        <p>An intensive session with the founder and leadership team to agree who you sell to, what you say, and the first channels to bet on. You leave with a written GTM plan.</p>
+      </div>
+      <div class="offer">
+        <h3>Fractional CMO</h3>
+        <p>Senior marketing leadership without the full-time hire: strategy, positioning, pipeline targets, and building or managing the team and agencies that deliver them.</p>
+      </div>
+      <div class="offer">
+        <h3>Advisory</h3>
+        <p>A regular sounding board for founders on positioning, launches, hiring marketers and making AI part of how marketing actually runs.</p>
+      </div>
+    </div>
+    <p class="after-offers"><a href="https://calendar.app.google/n7YEwekVj35NxRww6">Book a 15-min call</a> to see if there's a fit, or <a href="contact.html">send a message</a>.</p>
+  </section>
+
 
   <section id="now">
     <h2>What I'm working on now</h2>
-    <ul class="now-list">
-      <li><strong>Agents.</strong> Building and running AI agents in production: marketing pipelines, apps, analytics.</li>
+    <ul class="plain-list">
       <li><strong>GTM consulting.</strong> For companies that want to move and grow faster with AI.</li>
-      <li><strong>Inference Indexer.</strong> An independent index of LLM inference pricing, quality and privacy.</li>
+      <li><strong>Agents.</strong> Building and running AI agents in production: marketing pipelines, apps, analytics.</li>
+      <li><strong><a href="https://inferenceindexer.ai">Inference Indexer</a>.</strong> An independent index of LLM inference pricing, quality and privacy.</li>
       <li><strong>Mentoring founders.</strong> Helping passionate founders develop and grow their business.</li>
     </ul>
   </section>
 
-  <section id="about" class="about">
-    <h2>About</h2>
-    <p>I am based in Wicklow near Dublin, Ireland. Have recently been maintaining and repairing a 220 year old castle. In my spare time I sea swim and hike/bike the Wicklow hills. I love bringing together interesting people with great food in unique locations.</p>
+
+  <section id="hiring">
+    <h2>For hiring teams</h2>
+    <p class="lede">I'm open to full-time Head of Marketing, VP Marketing and CMO roles.</p>
+    <dl class="facts">
+      <dt>Best fit</dt>
+      <dd>AI, privacy, developer and B2B technology companies, from Series A to scale-up.</dd>
+      <dt>Location</dt>
+      <dd>Wicklow, near Dublin. Remote, hybrid in Dublin, and open to travel.</dd>
+    </dl>
   </section>
 
-  <footer id="contact">
+  <section id="about" class="about">
+    <figure class="castle">
+      <img src="castle.jpg" alt="A castellated house with round towers, framed by monkey puzzle trees" width="1920" height="1080" loading="lazy">
+    </figure>
+    <h2>About</h2>
+    <p>I've spent 20 years building marketing at technology companies, from Qualtrics in EMEA to Brave, NearForm and Outlier Ventures, and now help founders do the same with AI.</p>
+    <p>I'm based in Wicklow near Dublin, Ireland. I've recently been maintaining and repairing a 220-year-old castle. In my spare time I sea swim and hike or bike the Wicklow hills. I love bringing together interesting people with great food in unique locations.</p>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
     <h2>Get in touch</h2>
+    <p>The quickest way is a <a href="https://calendar.app.google/n7YEwekVj35NxRww6">15-minute call</a>.</p>
     <div class="contact-line">
-      <a href="contact.html" onclick="gtag('event', 'cta_click', { 'cta_name': 'contact_form', 'cta_location': 'footer' });">Contact</a>
+      <a href="contact.html">Send a message</a>
       <a href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>
       <a href="https://x.com/dessie_martin">X</a>
     </div>
     <p class="footer-fine">&copy; Des Martin. Wicklow, Ireland.</p>
-  </footer>
-
-</div>
+  </div>
+</footer>
 
 </body>
 </html>

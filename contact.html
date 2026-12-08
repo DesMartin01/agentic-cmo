@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Contact | Des Martin</title>
-<meta name="description" content="Get in touch with Des Martin.">
-<meta name="robots" content="noindex, nofollow">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BLXKLWTYX5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BLXKLWTYX5');
-</script>
+<meta name="description" content="Get in touch with Des Martin, fractional CMO and GTM advisor.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,6 +18,7 @@
     --muted: #6b655c;
     --gold: #c8a00e;
     --border: #e5e0d8;
+    --error: #a3321f;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -33,20 +28,11 @@
     font-size: 17px;
     line-height: 1.65;
   }
-  h1, h2 {
-    font-family: 'Sora', sans-serif;
-    line-height: 1.25;
-  }
-  .wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  h1, h2 { font-family: 'Sora', sans-serif; line-height: 1.25; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
   a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--ink); }
-  header.top {
-    padding: 56px 0 40px;
-  }
+  header.top { padding: 56px 0 32px; }
   .brand {
     font-size: 0.95rem;
     font-family: 'Sora', sans-serif;
@@ -56,16 +42,36 @@
     color: var(--gold);
     text-decoration: none;
   }
-  h1 {
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    font-weight: 700;
-    margin-top: 16px;
-  }
+  h1 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-top: 16px; }
   .intro { margin-top: 12px; color: var(--muted); }
-  form {
-    margin-top: 32px;
-    padding-bottom: 72px;
+
+  .call {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
+  .call p { font-family: 'Sora', sans-serif; font-size: 0.95rem; }
+  .call p span { display: block; font-family: Georgia, serif; color: var(--muted); font-size: 0.92rem; }
+  .btn {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 11px 22px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:hover { background: transparent; color: var(--ink); }
+
+  h2 { font-size: 1.1rem; font-weight: 600; margin-top: 44px; }
+  form { margin-top: 20px; }
   label {
     display: block;
     font-family: 'Sora', sans-serif;
@@ -77,7 +83,7 @@
     margin-bottom: 8px;
   }
   .field { margin-bottom: 24px; }
-  input[type="text"], input[type="email"], textarea {
+  input[type="text"], input[type="email"], select, textarea {
     width: 100%;
     padding: 12px 14px;
     font-family: Georgia, serif;
@@ -87,10 +93,11 @@
     border: 1px solid var(--border);
     border-radius: 0;
   }
-  input:focus, textarea:focus {
-    outline: 2px solid var(--gold);
-    outline-offset: 1px;
-  }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .field.invalid input, .field.invalid textarea { border-color: var(--error); }
+  .err { display: none; color: var(--error); font-size: 0.85rem; margin-top: 6px; }
+  .field.invalid .err { display: block; }
   textarea { resize: vertical; min-height: 140px; }
   button {
     font-family: 'Sora', sans-serif;
@@ -103,22 +110,21 @@
     cursor: pointer;
   }
   button:hover { background: transparent; color: var(--ink); }
-  .error {
-    display: none;
-    margin-top: 20px;
-    padding: 12px 16px;
-    border: 1px solid #b34700;
-    color: #b34700;
-    background: #fdf3ec;
-  }
-  .error.show { display: block; }
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 32px 0 56px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
+  button[disabled] { opacity: 0.6; cursor: wait; }
+  .status { display: none; margin-top: 24px; padding: 16px 20px; border: 1px solid var(--border); background: #fff; }
+  .status.show { display: block; }
+  .status.error { border-color: var(--error); }
+  .alt { margin-top: 28px; color: var(--muted); font-size: 0.95rem; padding-bottom: 72px; }
+  footer { border-top: 1px solid var(--border); padding: 32px 0 56px; font-size: 0.9rem; color: var(--muted); }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BLXKLWTYX5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BLXKLWTYX5');
+</script>
 </head>
 <body>
 
@@ -127,62 +133,20 @@
   <header class="top">
     <a class="brand" href="/">Des Martin</a>
     <h1>Contact</h1>
-    <p class="intro">I look forward to hearing from you. I reply to everything that isn't spam.</p>
+    <p class="intro">I look forward to hearing from you, and I reply to every genuine message within two working days.</p>
   </header>
 
-  <form id="contact-form" action="contact-form.php" method="post" novalidate>
-    <div class="field">
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name" autocomplete="name" required maxlength="100">
-    </div>
-    <div class="field">
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" autocomplete="email" required maxlength="200">
-    </div>
-    <div class="field">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" required maxlength="5000"></textarea>
-    </div>
-    <!-- Honeypot: bots fill this, humans never see it -->
-    <div class="field" style="position:absolute;left:-9999px;" aria-hidden="true">
-      <label for="company">Company</label>
-      <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
-    </div>
-    <button type="submit">Send message</button>
-    <div class="error" id="error"></div>
-  </form>
+  <div class="call">
+    <p>New business, a full-time conversation, speaking, or something else?<span>Book a free 15-minute intro call.</span></p>
+    <a class="btn" href="https://calendar.app.google/n7YEwekVj35NxRww6" onclick="gtag('event', 'cta_click', { 'cta_name': 'book_call', 'cta_location': 'contact_page' });">Book a 15-minute call</a>
+  </div>
+
+  <p class="alt">You can also message me on <a href="https://www.linkedin.com/in/desmartin/">LinkedIn</a>.</p>
 
   <footer>
     &copy; Des Martin. Wicklow, Ireland.
   </footer>
-
 </div>
-
-<script>
-// Progressive enhancement only: the form posts to contact-form.php without JS.
-// With JS, errors show inline instead of a bare PHP error page.
-(function () {
-  var form = document.getElementById('contact-form');
-  var error = document.getElementById('error');
-  form.addEventListener('submit', function (e) {
-    if (form.company.value !== '') { return; } // honeypot: let the server handle it
-    var name = form.name.value.trim();
-    var email = form.email.value.trim();
-    var message = form.message.value.trim();
-    if (!name || !email || !message) {
-      e.preventDefault();
-      error.textContent = 'Please fill in name, email and message.';
-      error.classList.add('show');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      e.preventDefault();
-      error.textContent = 'Please enter a valid email address.';
-      error.classList.add('show');
-    }
-  });
-})();
-</script>
 
 </body>
 </html>
